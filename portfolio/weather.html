@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #6ec6ff, #008cff);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 15px;
+            width: 300px;
+            backdrop-filter: blur(6px);
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #004f9e;
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #003b73;
+        }
+
+        pre {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Weather App</h2>
+        <button onclick="getweather()">Get Weather</button>
+        <pre id="output"></pre>
+    </div>
+
+    <script>
+        function getweather() {
+            let latitude = "17.385";
+            let longitude = "78.4867";
+            let url = "https://api.open-meteo.com/v1/forecast?"
+                    + "latitude=" + latitude
+                    + "&longitude=" + longitude
+                    + "&current_weather=true";
+
+            fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                let temp = data.current_weather.temperature;
+                let units = data.current_weather_units.temperature;
+                let windspeed = data.current_weather.windspeed;
+                let windspeed_units = data.current_weather_units.windspeed;
+
+                document.getElementById("output").textContent =
+                    "Current Temperature: " + temp + " " + units + "\n" +
+                    "Current Windspeed: " + windspeed + " " + windspeed_units;
+            });
+        }
+    </script>
+
+</body>
+</html>

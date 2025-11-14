@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Narasimha Bogolu — Full-Stack Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Narasimha Bogolu — Full-Stack Developer projects, skills, and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #00BFFF;       
+      --secondary: #87CEFA;   
+      --dark: #00334d;         
+      --light: #E0F7FF;       
+      --muted: #5f8fa3;       
+      --radius: 1.2rem;
+      --transition: all 0.3s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #E0F7FF, #BEEBFF);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(0, 191, 255, 0.1);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0, 191, 255, 0.3);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand .logo {
+      background: var(--primary);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      box-shadow: 0 0 15px var(--primary);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 5px var(--primary); }
+      50% { box-shadow: 0 0 20px var(--primary); }
+      100% { box-shadow: 0 0 5px var(--primary); }
+    }
+
+    nav a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color: var(--dark);
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      text-shadow: 0 0 10px var(--secondary);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid var(--primary);
+      box-shadow: 0 0 20px var(--secondary);
+      margin-bottom: 1.5rem;
+      object-fit: cover;
+      transition: 0.3s ease;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px var(--primary);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      animation: fadeInDown 1s ease;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--dark);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      margin: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+      box-shadow: 0 0 15px var(--secondary);
+      transform: scale(1.05);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+      color: var(--dark);
+    }
+
+    h2::after {
+      content: '';
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      display: block;
+      margin: 0.5rem auto;
+      border-radius: 2px;
+      animation: glow 2s infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* CARDS */
+    .skills, .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--transition);
+      box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 0 25px var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--dark);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(0, 191, 255, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">NB</div>
+      <h1>Narasimha Bogolu</h1>
+    </div>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="narasimha.jpg" alt="Narasimha" class="profile-img">
+
+    <h1>Hi, I'm <span style="color:var(--primary)">Narasimha Bogolu</span></h1>
+
+    <p>A passionate <strong>Full-Stack Developer</strong> creating elegant, fast, and scalable web applications.</p>
+
+    <button class="btn btn-primary" onclick="scrollToSection('projects')">View My Work</button>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>I enjoy solving real-world challenges using clean, modern tech. I build fast UI, powerful backend systems, and integrated full-stack solutions.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="card">HTML5 / CSS3 / JavaScript</div>
+      <div class="card">React.js / Node.js / Express.js</div>
+      <div class="card">MongoDB / SQL</div>
+      <div class="card">Git / GitHub</div>
+      <div class="card">Java / Python</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <div class="projects">
+
+      <div class="card">
+        <h3>🌦 Weather App</h3>
+        <p>Live weather forecasting with API.</p>
+        <a href="http://127.0.0.1:5500/weather.html" target="_blank" class="btn btn-primary">Live Demo</a>
+      </div>
+
+      <div class="card">
+        <h3>🎓 Registration Form</h3>
+        <p>Responsive validated student form.</p>
+        <a href="http://127.0.0.1:5500/registerform.html" target="_blank" class="btn btn-primary">Live Demo</a>
+      </div>
+
+      <div class="card">
+        <h3>🔢 ChatBot</h3>
+        <p>Smooth JavaScript counter.</p>
+        <a href="http://127.0.0.1:5500/chatbot.html" target="_blank" class="btn btn-primary">Live Demo</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p>Feel free to reach out for collaboration or opportunities!</p>
+      <p>Email: <strong>narasimha.bogou@sasi.ac.in</strong></p>
+      <p>Location: Tadepalligudem, India</p>
+
+      <a href="mailto:narasimha.bogolu@sasi.ac.in" class="btn btn-primary">Send Message</a>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Narasimha Bogolu — Full-Stack Developer
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
